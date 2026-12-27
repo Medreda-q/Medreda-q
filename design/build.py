@@ -1,4 +1,6 @@
-"""Draws every image in Medreda-q's Minimalist Swiss Editorial profile README.
+"""Draws every image in Medreda-q's Radar Sweep profile README.
+
+Soft, fluid, dark-native phosphor-mint aesthetic with zero rigid boxes.
 
 Run:
     <venv>/Scripts/python.exe design/build.py
@@ -19,203 +21,203 @@ from svgkit import Font, text, fit, width, save, image  # noqa: E402
 svgkit.FONTS = HERE / "fonts"
 OUT = HERE.parent / "assets"
 
-# Where NetScan's real dashboard screenshot lives on disk (optional fallback to diagram-only if missing)
 NETSCAN_SHOT = HERE.parent.parent / "NetScan" / "assets" / "netscan_dashboard.png"
 
-# Minimalist Swiss Editorial palette: stark monochrome + Signal Red
 THEMES = {
     "dark": dict(
-        bg="#0D1117",
-        ink="#F4F4F0",
-        mute="#8B929E",
-        rule="#2A303B",
-        band="#141923",
-        accent="#FF3B30",
-        on_accent="#FFFFFF",
+        ink="#ECFDF5",
+        mute="#86A19B",
+        accent="#2DD4BF",
+        accent2="#14B8A6",
+        ring="#1E3A36",
+        surface="#0E191B",
+        pill="#132426",
+        on_accent="#05201D",
+        glow_op="0.18",
     ),
     "light": dict(
-        bg="#FFFFFF",
-        ink="#111111",
-        mute="#5A5F68",
-        rule="#D9DCE2",
-        band="#F4F5F7",
-        accent="#D9261C",
+        ink="#0A221E",
+        mute="#486660",
+        accent="#0D9488",
+        accent2="#0F766E",
+        ring="#C5E6DF",
+        surface="#F3FBF9",
+        pill="#E6F5F2",
         on_accent="#FFFFFF",
+        glow_op="0.14",
     ),
 }
 
-f_disp = lambda w=850, wd=96: Font("Archivo", wght=w, wdth=wd)
-f_mono = lambda w=500: Font("JetBrainsMono", wght=w)
+f_unbd = lambda w=500: Font("Unbounded", wght=w)
+f_mono = lambda w=400: Font("JetBrainsMono", wght=w)
 
 
-def line(x1, y1, x2, y2, color, sw=1.5, cls="", extra=""):
-    c = f' class="{cls}"' if cls else ""
-    return f'<line{c} x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" stroke="{color}" stroke-width="{sw:g}"{extra}/>'
+def rrect(x, y, w, h, r, fill="none", stroke="none", sw=1.5, extra=""):
+    return (f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r:g}" ry="{r:g}" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="{sw:g}"{extra}/>')
 
 
-def rect(x, y, w, h, fill="none", stroke="none", sw=1.5, cls="", extra=""):
-    c = f' class="{cls}"' if cls else ""
-    return f'<rect{c} x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{fill}" stroke="{stroke}" stroke-width="{sw:g}"{extra}/>'
-
-
-def arrow_h(x1, x2, y, color, sw=1.8):
-    head = 7
-    return (f'<path d="M{x1:g} {y:g} H{x2 - head:g} M{x2 - head - 2:g} {y - head + 2:g} '
-            f'L{x2:g} {y:g} L{x2 - head - 2:g} {y + head - 2:g}" fill="none" '
-            f'stroke="{color}" stroke-width="{sw:g}" stroke-linecap="square"/>')
+def curve_arrow(x1, y1, x2, y2, color, sw=1.8):
+    mx = (x1 + x2) / 2
+    return (f'<path d="M{x1:g} {y1:g} C{mx:g} {y1:g} {mx:g} {y2:g} {x2:g} {y2:g}" '
+            f'fill="none" stroke="{color}" stroke-width="{sw:g}" stroke-linecap="round"/>')
 
 
 # ==============================================================================
-# 1. SIGNATURE — Signal Baseline (1520 x 420)
+# 1. SIGNATURE — Radar Sweep (1520 x 440)
 # ==============================================================================
-W_SIG, H_SIG = 1520, 420
-NAME_UPPER = "MOHAMED REDA"
+W_SIG, H_SIG = 1520, 440
+NAME = "Mohamed Reda"
 
 
 def draw_signature(t):
-    fn = f_disp(850, 96)
-    fm = f_mono(500)
-    fb = f_mono(700)
+    fn = f_unbd(500)
+    fm = f_mono(400)
+    cx, cy = 1190, 220
+    sz = fit(fn, NAME, 920, track=-0.025)
+
+    defs = (
+        '<defs>'
+        f'<radialGradient id="rdGlow" cx="50%" cy="50%" r="50%">'
+        f'<stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.22"/>'
+        f'<stop offset="60%" stop-color="{t["accent"]}" stop-opacity="0.06"/>'
+        f'<stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>'
+        f'</radialGradient>'
+        f'<linearGradient id="rdArc" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.65"/>'
+        f'<stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>'
+        f'</linearGradient>'
+        '</defs>'
+    )
 
     parts = [
-        line(72, 82, 1448, 82, t["rule"], 1.5, "sb-rule"),
-        text(fb, "01", 20, 72, 62, t["accent"], track=0.04),
-        text(fm, "MOHAMED REDA  ·  CYBERSECURITY & IS AUDIT", 18, 114, 62, t["mute"], track=0.08),
-        text(fm, "TÉTOUAN, MA", 18, 1448, 62, t["mute"], track=0.08, anchor="end"),
+        defs,
+        f'<circle cx="{cx}" cy="{cy}" r="280" fill="url(#rdGlow)"/>',
     ]
+    for idx, r in enumerate((88, 154, 224, 300)):
+        op = 0.65 - idx * 0.14
+        dash = ' stroke-dasharray="6 8"' if idx % 2 == 1 else ""
+        parts.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["ring"]}" '
+            f'stroke-width="1.6" opacity="{op:.2f}"{dash}/>'
+        )
 
-    sz = fit(fn, NAME_UPPER, 1376, track=-0.035)
-    parts.append(f'<g class="sb-name">{text(fn, NAME_UPPER, sz, 72, 224, t["ink"], track=sz * -0.035)}</g>')
+    wedge = f"M{cx} {cy} L{cx + 224} {cy} A224 224 0 0 0 {cx + 158} {cy - 158} Z"
+    parts.append(f'<g class="rd-sweep"><path d="{wedge}" fill="url(#rdArc)" opacity="0.45"/></g>')
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="7" fill="{t["accent"]}"/>')
 
-    base_y = 358
-    x_start, x_end = 72, 1448
-    n_ticks = 48
-    dx = (x_end - x_start) / (n_ticks - 1)
-    spike_idx = 31
+    for nx, ny, nr, dly in (
+        (cx - 122, cy - 94, 5.5, "0.2s"),
+        (cx + 158, cy - 110, 4.0, "0.6s"),
+        (cx + 64, cy + 140, 5.0, "1.0s"),
+        (cx - 196, cy + 92, 3.5, "1.3s"),
+        (cx + 190, cy + 44, 6.5, "0.4s"),
+    ):
+        parts.append(
+            f'<circle cx="{nx}" cy="{ny}" r="{nr}" fill="{t["accent"]}" class="rd-ping" '
+            f'style="animation-delay:{dly}"/>'
+        )
 
-    parts.append(line(x_start, base_y, x_end, base_y, t["rule"], 1.5))
-
-    heights = [16, 22, 14, 20, 18, 24, 15, 19, 21, 14, 23, 17, 16, 20, 15, 22]
-    for i in range(n_ticks):
-        x = x_start + i * dx
-        if i == spike_idx:
-            parts.append(
-                f'<line class="sb-spike" pathLength="1" x1="{x:g}" y1="{base_y:g}" x2="{x:g}" y2="{base_y - 96:g}" '
-                f'stroke="{t["accent"]}" stroke-width="5"/>'
-            )
-            parts.append(f'<circle class="sb-dot" cx="{x:g}" cy="{base_y - 96:g}" r="6" fill="{t["accent"]}"/>')
-            parts.append(text(fb, "OUTLIER · 5s WINDOW", 18, x + 18, base_y - 84, t["accent"], track=0.07))
-            parts.append(text(fm, "UNSUPERVISED ISOLATION FOREST", 15, x + 18, base_y - 58, t["mute"], track=0.06))
-        else:
-            bh = heights[i % len(heights)]
-            delay = f"{i * 0.014:.3f}s"
-            parts.append(
-                f'<line class="sb-tick" style="animation-delay:{delay}" x1="{x:g}" y1="{base_y:g}" '
-                f'x2="{x:g}" y2="{base_y - bh:g}" stroke="{t["mute"]}" stroke-width="2" opacity="0.65"/>'
-            )
-
-    parts.append(text(fm, "NORMAL TRAFFIC BASELINE", 15, x_start, 392, t["mute"], track=0.08))
-    parts.append(text(fm, "ANOMALY DETECTED  [ + ]", 15, x_end, 392, t["accent"], track=0.08, anchor="end"))
+    parts.append(text(fm, "01 · cybersecurity & information systems audit", 20, 76, 132, t["accent"], track=0.04))
+    parts.append(f'<g class="rd-name">{text(fn, NAME, sz, 72, 232, t["ink"], track=sz * -0.025)}</g>')
+    parts.append(text(fm, "netscan  ·  packet capture  ·  soc & ids labs  ·  tétouan, ma", 18, 76, 294, t["mute"], track=0.04))
+    parts.append(text(fm, "open to a cybersecurity internship", 17, 76, 332, t["accent2"], track=0.04))
     return "".join(parts)
 
 
 CSS_SIG = """
-.sb-rule { stroke-dasharray: 1400; stroke-dashoffset: 0; animation: sbDraw .9s cubic-bezier(.22,1,.36,1) both; }
-.sb-name { animation: sbRise .85s cubic-bezier(.22,1,.36,1) both; }
-.sb-tick { transform-box: fill-box; transform-origin: bottom center; animation: sbTick .55s ease-out both; }
-.sb-spike { stroke-dasharray: 1 1.01; animation: sbSpike .7s .85s cubic-bezier(.16,1,.3,1) both; }
-.sb-dot { transform-box: fill-box; transform-origin: center; animation: sbPop .45s 1.35s cubic-bezier(.34,1.56,.64,1) both; }
-@keyframes sbDraw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
-@keyframes sbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes sbTick { from { opacity: 0; transform: scaleY(0.1); } to { opacity: 0.65; transform: scaleY(1); } }
-@keyframes sbSpike { from { stroke-dasharray: 0 1.01; } to { stroke-dasharray: 1 1.01; } }
-@keyframes sbPop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+.rd-sweep { transform-origin: 1190px 220px; animation: rdSpin 9s linear infinite; }
+.rd-name { animation: rdIn .9s cubic-bezier(.22,1,.36,1) both; }
+.rd-ping { animation: rdBlink 3.2s ease-in-out infinite; }
+@keyframes rdSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes rdIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes rdBlink { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
 """
 
 
 # ==============================================================================
-# 2. SWISS RECTANGULAR BUTTONS (height=36)
+# 2. SOFT PILL BUTTONS (height=36)
 # ==============================================================================
 def build_buttons():
-    fb = f_mono(700)
+    fm = f_mono(600)
     btns = [
-        ("portfolio", "PORTFOLIO", True),
+        ("portfolio", "Portfolio", True),
         ("cv", "CV", False),
-        ("linkedin", "LINKEDIN", False),
-        ("hackthebox", "HACKTHEBOX", False),
-        ("email", "EMAIL", False),
+        ("linkedin", "LinkedIn", False),
+        ("hackthebox", "HackTheBox", False),
+        ("email", "Email", False),
     ]
     bh = 44
-    pad_x = 24
+    pad_x = 26
     for slug, label_txt, primary in btns:
-        tw = width(fb, label_txt, 17, track=1.6)
+        tw = width(fm, label_txt, 17, track=0.5)
         bw = max(112, int(tw + pad_x * 2))
 
         def draw_btn(t, _l=label_txt, _p=primary, _bw=bw):
-            fill = t["accent"] if _p else "none"
-            stroke = t["accent"] if _p else t["rule"]
+            fill = t["accent"] if _p else t["pill"]
+            stroke = t["accent"] if _p else t["ring"]
             ink = t["on_accent"] if _p else t["ink"]
             return (
-                rect(1, 1, _bw - 2, bh - 2, fill=fill, stroke=stroke, sw=2)
-                + text(fb, _l, 17, _bw / 2, bh / 2 + 6, ink, track=1.6, anchor="middle")
+                rrect(1.5, 1.5, _bw - 3, bh - 3, (bh - 3) / 2, fill=fill, stroke=stroke, sw=1.5)
+                + text(fm, _l, 17, _bw / 2, bh / 2 + 6, ink, track=0.5, anchor="middle")
             )
 
-        save(OUT, f"btn-{slug}", bw, bh, draw_btn, THEMES, label_txt.title(), size=(int(bw * 36 / bh), 36))
+        save(OUT, f"btn-{slug}", bw, bh, draw_btn, THEMES, label_txt, size=(int(bw * 36 / bh), 36))
 
 
 # ==============================================================================
-# 3. MAIN PROJECT — NetScan (1520 x 560)
+# 3. MAIN PROJECT — NetScan (1520 x 560, soft rounded surface + mint halo)
 # ==============================================================================
 def build_netscan():
     w, h = 1520, 560
-    fn = f_disp(800, 96)
-    fm = f_mono(500)
-    fb = f_mono(700)
+    fn = f_unbd(500)
+    fm = f_mono(400)
+    fb = f_mono(600)
 
-    shot_uri = None
-    if NETSCAN_SHOT.exists():
-        shot_uri = image(NETSCAN_SHOT, 800, 448, quality=84)
+    shot_uri = image(NETSCAN_SHOT, 804, 444, quality=84) if NETSCAN_SHOT.exists() else None
 
     def draw(t):
+        defs = (
+            '<defs>'
+            f'<radialGradient id="nsGlow" cx="18%" cy="28%" r="60%">'
+            f'<stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{t["glow_op"]}"/>'
+            f'<stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>'
+            f'</radialGradient>'
+            f'<clipPath id="nsShot"><rect x="676" y="58" width="796" height="444" rx="20"/></clipPath>'
+            '</defs>'
+        )
         parts = [
-            line(0, 2, w, 2, t["ink"], 3),
-            line(0, h - 2, w, h - 2, t["rule"], 1.5),
-            # Left column: title + real 2-tier architecture from detection_engine.py
-            text(fb, "02 / FEATURED PROJECT", 18, 0, 42, t["accent"], track=0.1),
-            text(fn, "NETSCAN", 78, 0, 118, t["ink"], track=-0.03),
-            text(fm, "UNSUPERVISED NETWORK ANOMALY DETECTION", 16, 0, 154, t["mute"], track=0.07),
-            line(0, 180, 620, 180, t["rule"], 1.5),
+            defs,
+            rrect(1, 1, w - 2, h - 2, 28, fill=t["surface"], stroke=t["ring"], sw=1.4),
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="28" fill="url(#nsGlow)"/>',
+            # Left column
+            text(fm, "featured project", 17, 56, 74, t["accent"], track=0.05),
+            text(fn, "NetScan", 58, 52, 138, t["ink"], track=-0.03),
+            text(fm, "unsupervised network anomaly detection", 17, 56, 174, t["mute"], track=0.03),
         ]
 
-        # Real pipeline stages from detection_engine.py & config.yaml
-        tiers = [
-            ("LAYER 01", "Per-Packet Forensic", "Length + Timestamp · IF (c=0.05)", False),
-            ("LAYER 02", "5s Behavioral Window", "5 aggregate features · IF (c=0.02)", True),
-            ("LIVE MODE", "Calibrate 120s → Monitor", "Alert-only · no auto-blocking", False),
+        stages = [
+            ("Layer 01", "Per-packet forensic  ·  IF (c=0.05)", False),
+            ("Layer 02", "5s behavioral window  ·  IF (c=0.02)", True),
+            ("Live mode", "Calibrate 120s → alert-only monitor", False),
         ]
-        y = 212
-        for code, heading, spec, hi in tiers:
-            bar_color = t["accent"] if hi else t["rule"]
-            parts.append(rect(0, y, 620, 82, fill=t["band"], stroke=bar_color, sw=2 if hi else 1.2))
-            parts.append(rect(0, y, 6, 82, fill=bar_color))
-            parts.append(text(fb, code, 14, 24, y + 30, t["accent"] if hi else t["mute"], track=0.1))
-            parts.append(text(fb, heading.upper(), 21, 148, y + 32, t["ink"], track=0.04))
-            parts.append(text(fm, spec, 15, 148, y + 60, t["mute"], track=0.03))
-            y += 102
+        y = 220
+        for name, desc, hi in stages:
+            fill = t["pill"]
+            stroke = t["accent"] if hi else t["ring"]
+            sw = 1.8 if hi else 1.2
+            parts.append(rrect(52, y, 568, 72, 18, fill=fill, stroke=stroke, sw=sw))
+            parts.append(f'<circle cx="84" cy="{y + 36}" r="5.5" fill="{t["accent"] if hi else t["mute"]}" opacity="{1 if hi else 0.55}"/>')
+            parts.append(text(fb, name, 18, 108, y + 32, t["accent"] if hi else t["ink"], track=0.02))
+            parts.append(text(fm, desc, 15, 108, y + 56, t["mute"], track=0.02))
+            y += 90
 
-        parts.append(text(fm, "PYTHON · PYSHARK · SCAPY · SCIKIT-LEARN · STREAMLIT", 14, 0, h - 22, t["mute"], track=0.06))
+        parts.append(text(fm, "python  ·  pyshark  ·  scapy  ·  scikit-learn  ·  streamlit", 14, 56, 514, t["mute"], track=0.04))
 
-        # Right column: real NetScan Streamlit dashboard screenshot in a crisp Swiss frame
-        fx, fy, fw, fh = 680, 44, 840, 472
-        parts.append(rect(fx, fy, fw, fh, fill=t["band"], stroke=t["rule"], sw=1.5))
-        parts.append(rect(fx, fy, fw, 4, fill=t["accent"]))
+        # Right column: real NetScan dashboard screenshot inside a soft rounded frame
         if shot_uri:
-            parts.append(
-                f'<image href="{shot_uri}" x="{fx + 18}" y="{fy + 20}" width="804" height="432" '
-                f'preserveAspectRatio="xMidYMid slice"/>'
-            )
-            parts.append(rect(fx + 18, fy + 20, 804, 432, fill="none", stroke=t["rule"], sw=1))
-        parts.append(text(fm, "REAL DASHBOARD CAPTURE  ·  STREAMLIT UI", 13, fx + fw, h - 22, t["mute"], track=0.06, anchor="end"))
+            parts.append(f'<image href="{shot_uri}" x="676" y="58" width="796" height="444" clip-path="url(#nsShot)" preserveAspectRatio="xMidYMid slice"/>')
+            parts.append(rrect(676, 58, 796, 444, 20, fill="none", stroke=t["ring"], sw=1.5))
         return "".join(parts)
 
     save(
@@ -225,99 +227,111 @@ def build_netscan():
 
 
 # ==============================================================================
-# 4. SECONDARY LABS — Segmented SOC & Snort IDS/IPS (740 x 390 each)
+# 4. SECONDARY LABS — Soft rounded cards with curved connectors (740 x 400)
 # ==============================================================================
 def build_soclab():
-    w, h = 740, 390
-    fm = f_mono(500)
-    fb = f_mono(700)
+    w, h = 740, 400
+    fn = f_unbd(500)
+    fm = f_mono(400)
+    fb = f_mono(600)
 
     def draw(t):
+        defs = (
+            '<defs>'
+            f'<radialGradient id="slGlow" cx="85%" cy="18%" r="60%">'
+            f'<stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{t["glow_op"]}"/>'
+            f'<stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>'
+            f'</radialGradient>'
+            '</defs>'
+        )
         parts = [
-            rect(1, 1, w - 2, h - 2, fill=t["band"], stroke=t["rule"], sw=1.5),
-            line(0, 2, w, 2, t["ink"], 3),
-            text(fb, "03 / COURSE WORK", 15, 28, 40, t["mute"], track=0.1),
-            text(fb, "SEGMENTED SOC LAB", 24, 28, 76, t["ink"], track=0.04),
-            line(28, 96, w - 28, 96, t["rule"], 1.2),
+            defs,
+            rrect(1, 1, w - 2, h - 2, 24, fill=t["surface"], stroke=t["ring"], sw=1.4),
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="24" fill="url(#slGlow)"/>',
+            text(fm, "course work", 15, 36, 48, t["accent"], track=0.05),
+            text(fn, "Segmented SOC", 26, 36, 86, t["ink"], track=-0.02),
 
-            # pfSense gateway
-            rect(28, 134, 152, 168, fill="none", stroke=t["ink"], sw=2),
-            text(fb, "PFSENSE", 19, 104, 206, t["ink"], track=0.06, anchor="middle"),
-            text(fm, "FIREWALL", 13, 104, 232, t["mute"], track=0.08, anchor="middle"),
-            text(fm, "RULES / ACL", 13, 104, 254, t["mute"], track=0.06, anchor="middle"),
+            # Smooth curved flows
+            curve_arrow(194, 224, 260, 162, t["ring"], 2.0),
+            curve_arrow(194, 224, 260, 224, t["accent"], 2.0),
+            curve_arrow(194, 224, 260, 286, t["ring"], 2.0),
+            curve_arrow(416, 224, 474, 178, t["ring"], 2.0),
+            curve_arrow(416, 224, 474, 268, t["accent"], 2.0),
 
-            # 3 segments
-            arrow_h(180, 240, 162, t["mute"]),
-            arrow_h(180, 240, 218, t["mute"]),
-            arrow_h(180, 240, 274, t["mute"]),
+            # Soft pill nodes
+            rrect(36, 176, 158, 96, 20, fill=t["pill"], stroke=t["ring"], sw=1.4),
+            text(fb, "pfSense", 18, 115, 220, t["ink"], anchor="middle"),
+            text(fm, "firewall", 13, 115, 244, t["mute"], anchor="middle"),
 
-            rect(240, 138, 170, 48, fill="none", stroke=t["rule"], sw=1.5),
-            text(fb, "LAN", 17, 325, 168, t["ink"], track=0.08, anchor="middle"),
+            rrect(260, 138, 156, 48, 24, fill=t["pill"], stroke=t["ring"], sw=1.2),
+            text(fb, "LAN", 15, 338, 168, t["ink"], anchor="middle"),
 
-            rect(240, 194, 170, 48, fill="none", stroke=t["accent"], sw=1.8),
-            text(fb, "DMZ", 17, 325, 224, t["accent"], track=0.08, anchor="middle"),
+            rrect(260, 200, 156, 48, 24, fill=t["pill"], stroke=t["accent"], sw=1.6),
+            text(fb, "DMZ", 15, 338, 230, t["accent"], anchor="middle"),
 
-            rect(240, 250, 170, 48, fill="none", stroke=t["rule"], sw=1.5),
-            text(fb, "ADMIN", 17, 325, 280, t["ink"], track=0.08, anchor="middle"),
+            rrect(260, 262, 156, 48, 24, fill=t["pill"], stroke=t["ring"], sw=1.2),
+            text(fb, "Admin", 15, 338, 292, t["ink"], anchor="middle"),
 
-            # Suricata + Wazuh
-            arrow_h(410, 470, 218, t["accent"]),
-            rect(470, 138, 242, 72, fill="none", stroke=t["rule"], sw=1.5),
-            text(fb, "SURICATA IDS", 17, 591, 172, t["ink"], track=0.06, anchor="middle"),
-            text(fm, "INSPECTION & RULES", 12, 591, 194, t["mute"], track=0.06, anchor="middle"),
+            rrect(474, 144, 230, 68, 20, fill=t["pill"], stroke=t["ring"], sw=1.4),
+            text(fb, "Suricata IDS", 16, 589, 176, t["ink"], anchor="middle"),
+            text(fm, "inspection & rules", 12, 589, 196, t["mute"], anchor="middle"),
 
-            rect(470, 226, 242, 72, fill="none", stroke=t["accent"], sw=2),
-            text(fb, "WAZUH SIEM", 17, 591, 260, t["accent"], track=0.06, anchor="middle"),
-            text(fm, "TELEMETRY & ALERTS", 12, 591, 282, t["mute"], track=0.06, anchor="middle"),
+            rrect(474, 234, 230, 68, 20, fill=t["pill"], stroke=t["accent"], sw=1.8),
+            text(fb, "Wazuh SIEM", 16, 589, 266, t["accent"], anchor="middle"),
+            text(fm, "telemetry & alerts", 12, 589, 286, t["mute"], anchor="middle"),
 
-            line(28, 336, w - 28, 336, t["rule"], 1.2),
-            text(fm, "TOPOLOGY · FIREWALL · IDS RULES · TRIAGE", 13, 28, 364, t["mute"], track=0.07),
+            text(fm, "topology  ·  firewall  ·  ids rules  ·  triage", 13, 36, 362, t["mute"], track=0.04),
         ]
         return "".join(parts)
 
     save(
         OUT, "soclab", w, h, draw, THEMES,
-        "Segmented SOC lab: pfSense firewall separating LAN, DMZ, and ADMIN subnets monitored by Suricata IDS feeding alerts to Wazuh SIEM.",
+        "Segmented SOC lab: pfSense firewall separating LAN, DMZ, and Admin subnets monitored by Suricata IDS feeding alerts to Wazuh SIEM.",
     )
 
 
 def build_snort():
-    w, h = 740, 390
-    fm = f_mono(500)
-    fb = f_mono(700)
+    w, h = 740, 400
+    fn = f_unbd(500)
+    fm = f_mono(400)
+    fb = f_mono(600)
 
     def draw(t):
+        defs = (
+            '<defs>'
+            f'<radialGradient id="snGlow" cx="85%" cy="22%" r="60%">'
+            f'<stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{t["glow_op"]}"/>'
+            f'<stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>'
+            f'</radialGradient>'
+            '</defs>'
+        )
         parts = [
-            rect(1, 1, w - 2, h - 2, fill=t["band"], stroke=t["rule"], sw=1.5),
-            line(0, 2, w, 2, t["ink"], 3),
-            text(fb, "04 / COURSE WORK", 15, 28, 40, t["mute"], track=0.1),
-            text(fb, "SNORT IDS / IPS LAB", 24, 28, 76, t["ink"], track=0.04),
-            line(28, 96, w - 28, 96, t["rule"], 1.2),
+            defs,
+            rrect(1, 1, w - 2, h - 2, 24, fill=t["surface"], stroke=t["ring"], sw=1.4),
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="24" fill="url(#snGlow)"/>',
+            text(fm, "course work", 15, 36, 48, t["accent"], track=0.05),
+            text(fn, "Snort IDS / IPS", 26, 36, 86, t["ink"], track=-0.02),
 
-            # Inspection flow
-            rect(28, 138, 196, 86, fill="none", stroke=t["rule"], sw=1.5),
-            text(fb, "01 · PACKET", 16, 126, 174, t["ink"], track=0.06, anchor="middle"),
-            text(fm, "WIRESHARK CAPTURE", 12, 126, 198, t["mute"], track=0.05, anchor="middle"),
+            curve_arrow(226, 186, 274, 186, t["ring"], 2.0),
+            curve_arrow(466, 186, 514, 186, t["accent"], 2.0),
 
-            arrow_h(224, 272, 181, t["mute"]),
+            rrect(36, 142, 190, 88, 22, fill=t["pill"], stroke=t["ring"], sw=1.4),
+            text(fb, "Packet", 17, 131, 182, t["ink"], anchor="middle"),
+            text(fm, "wireshark capture", 12, 131, 206, t["mute"], anchor="middle"),
 
-            rect(272, 138, 196, 86, fill="none", stroke=t["ink"], sw=2),
-            text(fb, "02 · MATCH", 16, 370, 174, t["ink"], track=0.06, anchor="middle"),
-            text(fm, "CUSTOM SNORT RULE", 12, 370, 198, t["mute"], track=0.05, anchor="middle"),
+            rrect(274, 142, 192, 88, 22, fill=t["pill"], stroke=t["ring"], sw=1.6),
+            text(fb, "Match", 17, 370, 182, t["ink"], anchor="middle"),
+            text(fm, "custom snort rule", 12, 370, 206, t["mute"], anchor="middle"),
 
-            arrow_h(468, 516, 181, t["accent"]),
+            rrect(514, 142, 190, 88, 22, fill=t["accent"], stroke=t["accent"], sw=1.6),
+            text(fb, "Drop", 17, 609, 182, t["on_accent"], anchor="middle"),
+            text(fm, "alert + block", 12, 609, 206, t["on_accent"], anchor="middle"),
 
-            rect(516, 138, 196, 86, fill=t["accent"], stroke=t["accent"], sw=2),
-            text(fb, "03 · DROP", 16, 614, 174, t["on_accent"], track=0.06, anchor="middle"),
-            text(fm, "ALERT + BLOCK", 12, 614, 198, t["on_accent"], track=0.06, anchor="middle"),
+            rrect(36, 260, w - 72, 54, 18, fill=t["pill"], stroke=t["ring"], sw=1.2),
+            text(fb, "drop tcp any any -> $HOME_NET any", 15, 58, 293, t["ink"]),
+            text(fm, "(sid:1000001;)", 14, w - 58, 293, t["accent"], anchor="end"),
 
-            # Minimal rule line strip
-            rect(28, 254, w - 56, 52, fill="none", stroke=t["rule"], sw=1.2),
-            text(fb, "drop tcp any any -> $HOME_NET any", 16, 48, 286, t["ink"], track=0.02),
-            text(fm, "(sid:1000001;)", 15, w - 48, 286, t["accent"], track=0.02, anchor="end"),
-
-            line(28, 336, w - 28, 336, t["rule"], 1.2),
-            text(fm, "CUSTOM SIGNATURES · PACKET INSPECTION · TUNING", 13, 28, 364, t["mute"], track=0.07),
+            text(fm, "custom signatures  ·  packet inspection  ·  tuning", 13, 36, 362, t["mute"], track=0.04),
         ]
         return "".join(parts)
 
@@ -331,14 +345,14 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     save(
         OUT, "signature", W_SIG, H_SIG, draw_signature, THEMES,
-        "Mohamed Reda — Cybersecurity & IS Audit. Calm traffic baseline grid with one Signal Red Isolation Forest outlier spike.",
+        "Mohamed Reda — Cybersecurity & IS Audit. Soft phosphor mint concentric radar rings and sweeping sonar arc beside Unbounded display type.",
         CSS_SIG,
     )
     build_buttons()
     build_netscan()
     build_soclab()
     build_snort()
-    print("All Swiss editorial profile assets built.")
+    print("All Radar Sweep profile assets built.")
 
 
 if __name__ == "__main__":

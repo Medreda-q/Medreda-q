@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/signature-dark.svg">
-  <img src="assets/signature-light.svg" width="100%" alt="Mohamed Reda — Cybersecurity and Information Systems Audit, Tétouan, Morocco. Normal traffic baseline with one Signal Red Isolation Forest outlier spike.">
+  <img src="assets/signature-light.svg" width="100%" alt="Mohamed Reda — Cybersecurity and Information Systems Audit. Soft phosphor mint concentric radar rings and sweeping sonar arc.">
 </picture>
 
 </div>
 
-# Find the anomaly before it becomes an incident.
+# Quiet networks, loud alerts when it counts.
 
 DUT student in **Cybersecurity and Information Systems Audit** at EST Tétouan, Morocco. I build network detection tools and segmented security labs — from raw packet capture to triage.
 
@@ -36,7 +36,7 @@ DUT student in **Cybersecurity and Information Systems Audit** at EST Tétouan, 
   </picture></a>
 </p>
 
----
+<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/netscan-dark.svg">
@@ -47,7 +47,7 @@ DUT student in **Cybersecurity and Information Systems Audit** at EST Tétouan, 
 
 **[Source code](https://github.com/Medreda-q/NetScan)** · Python · pyshark · Scapy · scikit-learn · Streamlit
 
----
+<br>
 
 ### Security labs
 
@@ -57,7 +57,7 @@ DUT student in **Cybersecurity and Information Systems Audit** at EST Tétouan, 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/soclab-dark.svg">
-  <img src="assets/soclab-light.svg" width="100%" alt="Segmented SOC lab: pfSense firewall separating LAN, DMZ, and ADMIN subnets monitored by Suricata IDS feeding alerts to Wazuh SIEM.">
+  <img src="assets/soclab-light.svg" width="100%" alt="Segmented SOC lab: pfSense firewall separating LAN, DMZ, and Admin subnets monitored by Suricata IDS feeding alerts to Wazuh SIEM.">
 </picture>
 
 **Segmented SOC lab** — *course work*
@@ -80,7 +80,7 @@ Custom Snort signatures paired with Wireshark packet inspection, tracing the ful
 </tr>
 </table>
 
----
+<br>
 
 ### Stack
 
@@ -98,7 +98,7 @@ Kali Linux · Wireshark · Burp Suite · Snort · Suricata · pfSense · Wazuh �
 
 Arabic (native) · French (fluent) · English (professional)
 
----
+<br>
 
 <div align="center">
 
