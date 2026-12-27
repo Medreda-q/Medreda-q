@@ -1,11 +1,7 @@
-<div align="center">
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/signature-dark.svg">
-  <img src="assets/signature-light.svg" width="100%" alt="Mohamed Reda — Cybersecurity and Information Systems Audit. Packet capture, SOC and IDS labs. Tétouan, Morocco.">
+  <img src="assets/signature-light.svg" width="100%" alt="Mohamed Reda — cybersecurity and information systems audit. Packet capture, SOC and IDS labs. Tétouan, Morocco.">
 </picture>
-
-</div>
 
 # Quiet networks, loud alerts when it counts.
 
@@ -38,7 +34,18 @@ DUT student in **Cybersecurity and Information Systems Audit** at EST Tétouan, 
 
 <br>
 
-### Security labs
+## 01 · NetScan
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/netscan-dark.svg">
+  <img src="assets/netscan-light.svg" width="100%" alt="NetScan: two-layer Isolation Forest detection, per-packet and 5-second behavioral window, live calibrate-then-monitor mode, next to the Streamlit dashboard.">
+</picture>
+
+Two Isolation Forest layers watch live traffic: one scores every packet, the other scores each 5-second window of host behavior. Live mode calibrates for 120 seconds, then monitors and alerts only. I wrote the capture pipeline, the scoring layers and the dashboard.
+
+[Code](https://github.com/Medreda-q/NetScan) · Python, PyShark, Scapy, scikit-learn, Streamlit
+
+## 02 · Security labs
 
 <table>
 <tr>
@@ -46,36 +53,34 @@ DUT student in **Cybersecurity and Information Systems Audit** at EST Tétouan, 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/soclab-dark.svg">
-  <img src="assets/soclab-light.svg" width="100%" alt="Segmented SOC lab: pfSense firewall separating LAN, DMZ, and Admin subnets monitored by Suricata IDS feeding alerts to Wazuh SIEM.">
+  <img src="assets/soclab-light.svg" width="100%" alt="Segmented SOC lab: pfSense firewall separating LAN, DMZ and Admin subnets, Suricata IDS inspection, Wazuh SIEM alerts.">
 </picture>
 
 **Segmented SOC lab** — *course work*
 
-pfSense isolates LAN, DMZ, and admin subnets, Suricata inspects traffic, and Wazuh aggregates telemetry and alerts. Built the topology, wrote firewall and IDS rules, and triaged test incidents.
+pfSense isolates LAN, DMZ and admin subnets. Suricata inspects traffic and Wazuh aggregates telemetry and alerts. Built the topology, wrote the firewall and IDS rules, and triaged test incidents.
 
 </td>
 <td width="50%" valign="top">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/snort-dark.svg">
-  <img src="assets/snort-light.svg" width="100%" alt="Snort IDS/IPS lab: packet captured in Wireshark, matched against custom Snort rule, then dropped and alerted.">
+  <img src="assets/snort-light.svg" width="100%" alt="Snort IDS/IPS lab: packet captured in Wireshark, matched against a custom Snort rule, then dropped and alerted.">
 </picture>
 
 **Snort IDS/IPS lab** — *course work*
 
-Custom Snort signatures paired with Wireshark packet inspection, tracing the full path from matched packet to alert and drop. Tuned rules to eliminate noise against controlled test traffic.
+Custom Snort signatures with Wireshark packet inspection, tracing the path from matched packet to alert and drop. Tuned rules to remove noise against controlled test traffic.
 
 </td>
 </tr>
 </table>
 
-<br>
-
-### Stack
+## 03 · Stack
 
 Kali Linux · Wireshark · Burp Suite · Snort · Suricata · pfSense · Wazuh · Cisco Packet Tracer · Python · Bash · C · MySQL · Docker · Git
 
-### Certifications
+## 04 · Certifications
 
 | Year | Certification | Issuer |
 | :-- | :-- | :-- |
@@ -83,7 +88,7 @@ Kali Linux · Wireshark · Burp Suite · Snort · Suricata · pfSense · Wazuh �
 | 2026 | NDG Linux Unhatched | Cisco |
 | — | Introduction to Cybersecurity | Cisco |
 
-### Languages
+## 05 · Languages
 
 Arabic (native) · French (fluent) · English (professional)
 
