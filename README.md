@@ -1,11 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/signature-dark.svg">
-  <img src="assets/signature-light.svg" width="100%" alt="Mohamed Reda — cybersecurity and information systems audit. Packet capture, SOC and IDS labs. Tétouan, Morocco.">
+  <img src="assets/signature-light.svg" width="100%" alt="Terminal screen: Mohamed Reda, cybersecurity and information systems audit, Tétouan, Morocco. Open to a cybersecurity internship.">
 </picture>
 
-# Quiet networks, loud alerts when it counts.
+# Red-team hands. Blue-team habits.
 
-DUT student in **Cybersecurity and Information Systems Audit** at EST Tétouan, Morocco. I build network detection tools and segmented security labs — from raw packet capture to triage.
+DUT student in **Cybersecurity and Information Systems Audit** at EST Tétouan, Morocco. I test systems with offensive tools, then write the rules that catch the attack. Logs, packets and firewall rules are my working material.
 
 **Open to a cybersecurity internship.**
 
@@ -34,53 +34,28 @@ DUT student in **Cybersecurity and Information Systems Audit** at EST Tétouan, 
 
 <br>
 
-## 01 · NetScan
+## Skills
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/netscan-dark.svg">
-  <img src="assets/netscan-light.svg" width="100%" alt="NetScan: two-layer Isolation Forest detection, per-packet and 5-second behavioral window, live calibrate-then-monitor mode, next to the Streamlit dashboard.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-offense-dark.svg">
+  <img src="assets/skills-offense-light.svg" width="100%" alt="Offense: Nmap, Burp Suite, Metasploit, OpenVAS, Nuclei, Caldera, OWASP ZAP, Hydra, SQLMap, Semgrep, Trivy, Gobuster, Bandit, Gitleaks, Pytest, MITRE ATT&CK.">
 </picture>
-
-Two Isolation Forest layers watch live traffic: one scores every packet, the other scores each 5-second window of host behavior. Live mode calibrates for 120 seconds, then monitors and alerts only. I wrote the capture pipeline, the scoring layers and the dashboard.
-
-[Code](https://github.com/Medreda-q/NetScan) · Python, PyShark, Scapy, scikit-learn, Streamlit
-
-## 02 · Security labs
-
-<table>
-<tr>
-<td width="50%" valign="top">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/soclab-dark.svg">
-  <img src="assets/soclab-light.svg" width="100%" alt="Segmented SOC lab: pfSense firewall separating LAN, DMZ and Admin subnets, Suricata IDS inspection, Wazuh SIEM alerts.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-signal-dark.svg">
+  <img src="assets/skills-signal-light.svg" width="100%" alt="Signal: Wazuh, Graylog, Suricata, Snort, Sysmon, Wireshark, log parsing with grep, awk, tail and regex. pfSense, iptables, VLANs, ACLs, Linux (Kali, Ubuntu, Debian), Windows Server, Active Directory, Docker, VMware.">
 </picture>
-
-**Segmented SOC lab** — *course work*
-
-pfSense isolates LAN, DMZ and admin subnets. Suricata inspects traffic and Wazuh aggregates telemetry and alerts. Built the topology, wrote the firewall and IDS rules, and triaged test incidents.
-
-</td>
-<td width="50%" valign="top">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snort-dark.svg">
-  <img src="assets/snort-light.svg" width="100%" alt="Snort IDS/IPS lab: packet captured in Wireshark, matched against a custom Snort rule, then dropped and alerted.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-craft-dark.svg">
+  <img src="assets/skills-craft-light.svg" width="100%" alt="Craft: Python, Bash, C, SQL, LaTeX, GitHub, Nessus, OpenSCAP, risk assessment, ISO 27001, OpenSSL, TLS.">
 </picture>
 
-**Snort IDS/IPS lab** — *course work*
+## Selected work
 
-Custom Snort signatures with Wireshark packet inspection, tracing the path from matched packet to alert and drop. Tuned rules to remove noise against controlled test traffic.
+**NetScan** — two Isolation Forest layers watch live traffic: one scores every packet, the other scores each 5-second window of host behavior. I wrote the capture pipeline, the scoring layers and the dashboard. [Code](https://github.com/Medreda-q/NetScan) · Python, PyShark, Scapy, scikit-learn, Streamlit
 
-</td>
-</tr>
-</table>
-
-## 03 · Stack
-
-Kali Linux · Wireshark · Burp Suite · Snort · Suricata · pfSense · Wazuh · Cisco Packet Tracer · Python · Bash · C · MySQL · Docker · Git
-
-## 04 · Certifications
+## Certifications
 
 | Year | Certification | Issuer |
 | :-- | :-- | :-- |
@@ -88,7 +63,7 @@ Kali Linux · Wireshark · Burp Suite · Snort · Suricata · pfSense · Wazuh �
 | 2026 | NDG Linux Unhatched | Cisco |
 | — | Introduction to Cybersecurity | Cisco |
 
-## 05 · Languages
+## Languages
 
 Arabic (native) · French (fluent) · English (professional)
 
@@ -96,6 +71,6 @@ Arabic (native) · French (fluent) · English (professional)
 
 <div align="center">
 
-<sub>Tétouan, Morocco · built from source via <code>design/build.py</code></sub>
+<sub>Tétouan, Morocco · drawn from source in <code>design/build.py</code></sub>
 
 </div>
