@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/signature-dark.svg">
-  <img src="assets/signature-light.svg" width="100%" alt="Mohamed Reda — Cybersecurity and Information Systems Audit. NetScan, packet capture, SOC and IDS labs. Tétouan, Morocco.">
+  <img src="assets/signature-light.svg" width="100%" alt="Mohamed Reda — Cybersecurity and Information Systems Audit. Packet capture, SOC and IDS labs. Tétouan, Morocco.">
 </picture>
 
 </div>
@@ -35,17 +35,6 @@ DUT student in **Cybersecurity and Information Systems Audit** at EST Tétouan, 
     <img src="assets/btn-email-light.svg" height="36" alt="Email">
   </picture></a>
 </p>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/netscan-dark.svg">
-  <img src="assets/netscan-light.svg" width="100%" alt="NetScan: two-layer Isolation Forest architecture (per-packet c=0.05, 5s behavioral window c=0.02, live calibrate-then-monitor alert-only) alongside the real Streamlit dashboard capture.">
-</picture>
-
-**NetScan** detects port scans, SYN floods, and unusual packet bursts without relying on static signatures. It combines two unsupervised **Isolation Forest** layers (per-packet forensic and 5-second behavioral windows across five source-IP features) with a live **calibrate-then-monitor** mode that learns baseline traffic before alerting and logging incidents to an audit trail. I designed and wrote it solo in Python.
-
-**[Source code](https://github.com/Medreda-q/NetScan)** · Python · pyshark · Scapy · scikit-learn · Streamlit
 
 <br>
 

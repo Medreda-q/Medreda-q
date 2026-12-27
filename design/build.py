@@ -89,7 +89,7 @@ def draw_signature(t):
         f'<ellipse cx="760" cy="220" rx="700" ry="185" fill="url(#sigGlow)"/>',
         text(fm, "cybersecurity & information systems audit", 22, 760, 118, t["accent"], track=0.05, anchor="middle"),
         f'<g class="sig-name">{text(fn, NAME, sz, 760, 246, t["ink"], track=sz * -0.025, anchor="middle")}</g>',
-        text(fm, "netscan  ·  packet capture  ·  soc & ids labs  ·  tétouan, ma", 20, 760, 318, t["mute"], track=0.04, anchor="middle"),
+        text(fm, "packet capture  ·  soc & ids labs  ·  tétouan, ma", 20, 760, 318, t["mute"], track=0.04, anchor="middle"),
         text(fm, "open to a cybersecurity internship", 18, 760, 358, t["accent2"], track=0.04, anchor="middle"),
     ]
     return "".join(parts)
@@ -311,7 +311,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     save(
         OUT, "signature", W_SIG, H_SIG, draw_signature, THEMES,
-        "Mohamed Reda — Cybersecurity & Information Systems Audit. NetScan, packet capture, SOC & IDS labs. Tétouan, Morocco.",
+        "Mohamed Reda — Cybersecurity & Information Systems Audit. Packet capture, SOC & IDS labs. Tétouan, Morocco.",
         CSS_SIG,
     )
     build_buttons()
