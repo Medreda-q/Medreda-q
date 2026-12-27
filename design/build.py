@@ -1,6 +1,6 @@
-"""Draws every image in Medreda-q's Radar Sweep profile README.
+"""Draws every image in Medreda-q's profile README.
 
-Soft, fluid, dark-native phosphor-mint aesthetic with zero rigid boxes.
+Soft, fluid, dark-native navy blue aesthetic with zero rigid boxes.
 
 Run:
     <venv>/Scripts/python.exe design/build.py
@@ -25,24 +25,24 @@ NETSCAN_SHOT = HERE.parent.parent / "NetScan" / "assets" / "netscan_dashboard.pn
 
 THEMES = {
     "dark": dict(
-        ink="#ECFDF5",
-        mute="#86A19B",
-        accent="#2DD4BF",
-        accent2="#14B8A6",
-        ring="#1E3A36",
-        surface="#0E191B",
-        pill="#132426",
-        on_accent="#05201D",
-        glow_op="0.18",
+        ink="#F0F5FF",
+        mute="#8EA4C8",
+        accent="#3B82F6",
+        accent2="#60A5FA",
+        ring="#1E3A5F",
+        surface="#0B1628",
+        pill="#112240",
+        on_accent="#FFFFFF",
+        glow_op="0.22",
     ),
     "light": dict(
-        ink="#0A221E",
-        mute="#486660",
-        accent="#0D9488",
-        accent2="#0F766E",
-        ring="#C5E6DF",
-        surface="#F3FBF9",
-        pill="#E6F5F2",
+        ink="#0B1F3A",
+        mute="#475D7A",
+        accent="#1D4ED8",
+        accent2="#1E40AF",
+        ring="#C8D8EE",
+        surface="#F1F5FB",
+        pill="#E4ECF8",
         on_accent="#FFFFFF",
         glow_op="0.14",
     ),
