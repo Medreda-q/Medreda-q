@@ -73,65 +73,31 @@ NAME = "Mohamed Reda"
 def draw_signature(t):
     fn = f_unbd(500)
     fm = f_mono(400)
-    cx, cy = 1190, 220
-    sz = fit(fn, NAME, 920, track=-0.025)
+    sz = fit(fn, NAME, 1280, track=-0.025)
 
     defs = (
         '<defs>'
-        f'<radialGradient id="rdGlow" cx="50%" cy="50%" r="50%">'
-        f'<stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.22"/>'
-        f'<stop offset="60%" stop-color="{t["accent"]}" stop-opacity="0.06"/>'
+        f'<radialGradient id="sigGlow" cx="50%" cy="50%" r="52%">'
+        f'<stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.14"/>'
         f'<stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>'
         f'</radialGradient>'
-        f'<linearGradient id="rdArc" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.65"/>'
-        f'<stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>'
-        f'</linearGradient>'
         '</defs>'
     )
 
     parts = [
         defs,
-        f'<circle cx="{cx}" cy="{cy}" r="280" fill="url(#rdGlow)"/>',
+        f'<ellipse cx="760" cy="220" rx="700" ry="185" fill="url(#sigGlow)"/>',
+        text(fm, "cybersecurity & information systems audit", 22, 760, 118, t["accent"], track=0.05, anchor="middle"),
+        f'<g class="sig-name">{text(fn, NAME, sz, 760, 246, t["ink"], track=sz * -0.025, anchor="middle")}</g>',
+        text(fm, "netscan  ·  packet capture  ·  soc & ids labs  ·  tétouan, ma", 20, 760, 318, t["mute"], track=0.04, anchor="middle"),
+        text(fm, "open to a cybersecurity internship", 18, 760, 358, t["accent2"], track=0.04, anchor="middle"),
     ]
-    for idx, r in enumerate((88, 154, 224, 300)):
-        op = 0.65 - idx * 0.14
-        dash = ' stroke-dasharray="6 8"' if idx % 2 == 1 else ""
-        parts.append(
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["ring"]}" '
-            f'stroke-width="1.6" opacity="{op:.2f}"{dash}/>'
-        )
-
-    wedge = f"M{cx} {cy} L{cx + 224} {cy} A224 224 0 0 0 {cx + 158} {cy - 158} Z"
-    parts.append(f'<g class="rd-sweep"><path d="{wedge}" fill="url(#rdArc)" opacity="0.45"/></g>')
-    parts.append(f'<circle cx="{cx}" cy="{cy}" r="7" fill="{t["accent"]}"/>')
-
-    for nx, ny, nr, dly in (
-        (cx - 122, cy - 94, 5.5, "0.2s"),
-        (cx + 158, cy - 110, 4.0, "0.6s"),
-        (cx + 64, cy + 140, 5.0, "1.0s"),
-        (cx - 196, cy + 92, 3.5, "1.3s"),
-        (cx + 190, cy + 44, 6.5, "0.4s"),
-    ):
-        parts.append(
-            f'<circle cx="{nx}" cy="{ny}" r="{nr}" fill="{t["accent"]}" class="rd-ping" '
-            f'style="animation-delay:{dly}"/>'
-        )
-
-    parts.append(text(fm, "01 · cybersecurity & information systems audit", 20, 76, 132, t["accent"], track=0.04))
-    parts.append(f'<g class="rd-name">{text(fn, NAME, sz, 72, 232, t["ink"], track=sz * -0.025)}</g>')
-    parts.append(text(fm, "netscan  ·  packet capture  ·  soc & ids labs  ·  tétouan, ma", 18, 76, 294, t["mute"], track=0.04))
-    parts.append(text(fm, "open to a cybersecurity internship", 17, 76, 332, t["accent2"], track=0.04))
     return "".join(parts)
 
 
 CSS_SIG = """
-.rd-sweep { transform-origin: 1190px 220px; animation: rdSpin 9s linear infinite; }
-.rd-name { animation: rdIn .9s cubic-bezier(.22,1,.36,1) both; }
-.rd-ping { animation: rdBlink 3.2s ease-in-out infinite; }
-@keyframes rdSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes rdIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes rdBlink { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+.sig-name { animation: sigIn .85s cubic-bezier(.22,1,.36,1) both; }
+@keyframes sigIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 """
 
 
@@ -345,7 +311,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     save(
         OUT, "signature", W_SIG, H_SIG, draw_signature, THEMES,
-        "Mohamed Reda — Cybersecurity & IS Audit. Soft phosphor mint concentric radar rings and sweeping sonar arc beside Unbounded display type.",
+        "Mohamed Reda — Cybersecurity & Information Systems Audit. NetScan, packet capture, SOC & IDS labs. Tétouan, Morocco.",
         CSS_SIG,
     )
     build_buttons()

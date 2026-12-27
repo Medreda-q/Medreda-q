@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/signature-dark.svg">
-  <img src="assets/signature-light.svg" width="100%" alt="Mohamed Reda — Cybersecurity and Information Systems Audit. Soft phosphor mint concentric radar rings and sweeping sonar arc.">
+  <img src="assets/signature-light.svg" width="100%" alt="Mohamed Reda — Cybersecurity and Information Systems Audit. NetScan, packet capture, SOC and IDS labs. Tétouan, Morocco.">
 </picture>
 
 </div>
